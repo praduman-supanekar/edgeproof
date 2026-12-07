@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EdgeProof Playground</title>
+  </head>
+  <body>
+    <main>
+      <h1>EdgeProof — Browser Z3 Verifier (Arch C)</h1>
+      <textarea id="nginx-input" rows="12" cols="70">
+server {
+  server_name example.com;
+  add_header Access-Control-Allow-Origin "*";
+  location /api/ {
+    add_header X-Frame-Options "SAMEORIGIN";
+  }
+}
+      </textarea>
+      <div>
+        <button id="verify-btn" type="button">Verify Config</button>
+      </div>
+      <pre id="output"></pre>
+    </main>
+    <script type="module">
+      import { runBrowserVerification } from '../../dist/web/verifier.js';
+      const btn = document.getElementById('verify-btn');
+      const input = document.getElementById('nginx-input');
+      const out = document.getElementById('output');
+      btn?.addEventListener('click', async () => {
+        out.textContent = 'Running Z3 WASM...';
+        try {
+          const res = await runBrowserVerification(input.value);
+          out.textContent = JSON.stringify(res, null, 2);
+        } catch (err) {
+          out.textContent = err instanceof Error ? err.message : String(err);
+        }
+      });
+    </script>
+  </body>
+</html>
