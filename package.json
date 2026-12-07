@@ -1,0 +1,20 @@
+{
+  "name": "edgeproof",
+  "version": "0.1.0",
+  "description": "Zero-Docker Z3 WebAssembly formal verifier for Nginx edge security configurations",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test --test-concurrency=2 tests/*.test.mjs"
+  },
+  "dependencies": {
+    "z3-solver": "^5.5.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
